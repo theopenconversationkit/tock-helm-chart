@@ -409,18 +409,24 @@ Usage: {{ include "truststore.initContainer" (dict "root" $ "component" .Values.
       set -e
       rm -f /truststore/cacerts
       cp "$JAVA_HOME/lib/security/cacerts" /truststore/cacerts
-      csplit -f /tmp/corp- -b '%02d.pem' /etc/ssl/certs/{{ $certKey }} '/-----BEGIN CERTIFICATE-----/' '{*}' >/dev/null || true
+      cert_dir=$(mktemp -d /truststore/corp-certs.XXXXXX)
+      trap 'rm -rf "$cert_dir"' EXIT
+      csplit -f "$cert_dir/corp-" -b '%02d.pem' {{ printf "/etc/ssl/certs/%s" $certKey | quote }} '/-----BEGIN CERTIFICATE-----/' '{*}' >/dev/null
       i=0
-      for f in /tmp/corp-*.pem; do
+      for f in "$cert_dir"/corp-*.pem; do
         [ -s "$f" ] || continue
         keytool -importcert -noprompt \
          -file "$f" \
          -alias "corp-$i" \
          -keystore /truststore/cacerts \
          -storepass changeit
+        echo "Imported enterprise CA as corp-$i"
         i=$((i+1))
       done
-      keytool -list -keystore /truststore/cacerts -storepass changeit | grep -i corp || true
+      if [ "$i" -eq 0 ]; then
+        echo "No enterprise CA certificates imported" >&2
+        exit 1
+      fi
       chmod 0444 /truststore/cacerts
   volumeMounts:
     - name: cert-volume
