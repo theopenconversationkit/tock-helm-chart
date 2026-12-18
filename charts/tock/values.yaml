@@ -185,9 +185,9 @@ adminWeb:
     # -- Technical error message displayed in case of problem with Gen AI Orchestrator
     # @section -- adminWeb
     tock_gen_ai_orchestrator_technical_error: "Technical error :( sorry!"
-    # -- Vector store provider. Allowed values: OpenSearch, PgVector
+    # -- Vector store provider. Allowed values: OpenSearch, PGVector. Empty: derived from global.deployOpenSearch / global.deployPgVector. A value that does not match the deployed store fails the rendering
     # @section -- adminWeb
-    tock_gen_ai_orchestrator_vector_store_provider: "OpenSearch"
+    tock_gen_ai_orchestrator_vector_store_provider: ""
     # -- Tock default namespace. This is the namespace where the bot will be created by default. All users will arrive in this namespace per default. It can be changed in the admin web interface.
     # @section -- adminWeb
     tock_default_namespace: "app"
@@ -482,9 +482,9 @@ botApi:
     # -- Enable debug mode for RAG (Retrieval-Augmented Generation)
     # @section -- botApi
     tock_gen_ai_orchestrator_rag_debug_enabled: "false"
-    # -- Vector store provider. Allowed values: OpenSearch, PgVector
+    # -- Vector store provider. Allowed values: OpenSearch, PGVector. Empty: derived from global.deployOpenSearch / global.deployPgVector. A value that does not match the deployed store fails the rendering
     # @section -- botApi
-    tock_gen_ai_orchestrator_vector_store_provider: "OpenSearch"
+    tock_gen_ai_orchestrator_vector_store_provider: ""
   # -- should be > 1 in production
   # @section -- botApi
   replicas: 1
@@ -1134,9 +1134,9 @@ genAiOrchestrator:
 
     # OPENAI_API_BASE: "http://host.docker.internal:8080/v1"
 
-    # -- Vector Store host, Cloud be OpenSearch or PGVector
+    # -- Not used: the orchestrator vector store provider is derived from global.deployOpenSearch / global.deployPgVector
     # @section -- genAiOrchestrator
-    tock_gen_ai_orchestrator_vector_store_provider: OpenSearch
+    tock_gen_ai_orchestrator_vector_store_provider: ""
 
     # -- Vector Store host
     # @section -- genAiOrchestrator

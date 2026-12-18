@@ -66,7 +66,7 @@ This creates values, but sectioned into their own section tables if a section co
 | adminWeb.environment.tock_gen_ai_orchestrator_client_request_timeout_ms | string | `"55000"` | Client request timeout to Gen AI Orchestrator in milliseconds |
 | adminWeb.environment.tock_gen_ai_orchestrator_secret_storage_type | string | `"Raw"` | Storage type for Gen AI Orchestrator secrets. Allowed values: Raw, Env, AwsSecretsManager, GcpSecretManager |
 | adminWeb.environment.tock_gen_ai_orchestrator_technical_error | string | `"Technical error :( sorry!"` | Technical error message displayed in case of problem with Gen AI Orchestrator |
-| adminWeb.environment.tock_gen_ai_orchestrator_vector_store_provider | string | `"OpenSearch"` | Vector store provider. Allowed values: OpenSearch, PgVector |
+| adminWeb.environment.tock_gen_ai_orchestrator_vector_store_provider | string | `""` | Vector store provider. Allowed values: OpenSearch, PGVector. Empty: derived from global.deployOpenSearch / global.deployPgVector. A value that does not match the deployed store fails the rendering |
 | adminWeb.environment.tock_gen_ai_secret_prefix | string | `"LOCAL/TOCK"` | Environment variable settings for secrets (when used).The prefix to use to store the Gen AI Api Keys in the database.Allowed values PROD,DEV,LOCAL,FEAT-. The prefix is used to identify the environment in which the keys are stored. |
 | adminWeb.environment.tock_https_env | string | `"prod"` | Environment |
 | adminWeb.environment.tock_service_log_level | string | `"info"` | Log level for services |
@@ -115,7 +115,7 @@ This creates values, but sectioned into their own section tables if a section co
 | botApi.environment.tock_gen_ai_orchestrator_rag_debug_enabled | string | `"false"` | Enable debug mode for RAG (Retrieval-Augmented Generation) |
 | botApi.environment.tock_gen_ai_orchestrator_secret_storage_type | string | `"Raw"` | Storage type for Gen AI Orchestrator secrets. Allowed values: Raw, Env, AwsSecretsManager, GcpSecretManager |
 | botApi.environment.tock_gen_ai_orchestrator_technical_error | string | `"Technical error :( sorry!"` | Technical error message displayed in case of problem with Gen AI Orchestrator |
-| botApi.environment.tock_gen_ai_orchestrator_vector_store_provider | string | `"OpenSearch"` | Vector store provider. Allowed values: OpenSearch, PgVector |
+| botApi.environment.tock_gen_ai_orchestrator_vector_store_provider | string | `""` | Vector store provider. Allowed values: OpenSearch, PGVector. Empty: derived from global.deployOpenSearch / global.deployPgVector. A value that does not match the deployed store fails the rendering |
 | botApi.environment.tock_web_connector_extra_headers | string | `""` | List of extra headers to retrieve metadata from and use them in `Bus` in the `ConnectorData`. The list should be separated by `,`. Sample `tock_web_connector_extra_headers=header1,header2,my-other-header-param`. |
 | botApi.environment.tock_web_connector_use_extra_header_as_metadata_request | string | `"false"` | To retrieve metadata present in extra headers (the list present in `tock_web_connector_extra_headers`) and use them in `Bus` in the `ConnectorData`, use the `tock_web_connector_use_extra_header_as_metadata_request` and pass it to true. |
 | botApi.environment.tock_web_enable_markdown | string | `"false"` | Enable markdown |
@@ -222,7 +222,7 @@ This creates values, but sectioned into their own section tables if a section co
 | genAiOrchestrator.environment.tock_gen_ai_orchestrator_vector_store_host | string | `"opensearch-node1"` | Vector Store host |
 | genAiOrchestrator.environment.tock_gen_ai_orchestrator_vector_store_k | int | `4` | Vector K |
 | genAiOrchestrator.environment.tock_gen_ai_orchestrator_vector_store_port | int | `9200` | Vector Store port |
-| genAiOrchestrator.environment.tock_gen_ai_orchestrator_vector_store_provider | string | `"OpenSearch"` | Vector Store host, Cloud be OpenSearch or PGVector |
+| genAiOrchestrator.environment.tock_gen_ai_orchestrator_vector_store_provider | string | `""` | Not used: the orchestrator vector store provider is derived from global.deployOpenSearch / global.deployPgVector |
 | genAiOrchestrator.environment.tock_gen_ai_orchestrator_vector_store_pwd | string | `"admin"` | Vector Store password |
 | genAiOrchestrator.environment.tock_gen_ai_orchestrator_vector_store_secret_manager_provider | string | `nil` | Vector Store secret manager provider. Values could be AWS_SECRETS_MANAGER or GCP_SECRET_MANAGER |
 | genAiOrchestrator.environment.tock_gen_ai_orchestrator_vector_store_test_query | string | `"What knowledge do you have?"` | Vector Store test query |

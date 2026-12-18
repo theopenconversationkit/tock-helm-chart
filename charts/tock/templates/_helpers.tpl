@@ -102,6 +102,19 @@ Set Vector Store Provider , OpenSearch or PGVector
 {{- printf "PGVector" -}}
 {{- end -}}
 {{- end -}}
+
+{{/*
+Vector Store Provider for a component, checked against the deployed store.
+An explicit value must match the provider used by the orchestrator (case-insensitive).
+Usage: include "provider.vectorstore.checked" (dict "ctx" . "value" .Values.x.y "key" "x.y")
+*/}}
+{{- define "provider.vectorstore.checked" -}}
+{{- $derived := include "provider.vectorstore" .ctx -}}
+{{- if and .value (ne (lower .value) (lower $derived)) -}}
+{{- fail (printf "%s is %q but the deployed vector store is %q (from global.deployOpenSearch / global.deployPgVector). Leave it empty or set it to %q." .key .value $derived $derived) -}}
+{{- end -}}
+{{- $derived -}}
+{{- end -}}
 {{/*
 Create the full URI for Vector Store service , OpenSearch or PGVector
 */}}

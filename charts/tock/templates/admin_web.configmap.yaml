@@ -60,7 +60,7 @@ data:
     tock_gen_ai_orchestrator_client_request_timeout_ms: '{{ default "55000" .Values.adminWeb.environment.tock_gen_ai_orchestrator_client_request_timeout_ms }}'
     tock_gen_ai_orchestrator_secret_storage_type: '{{ default "Raw" .Values.adminWeb.environment.tock_gen_ai_orchestrator_secret_storage_type }}'
     tock_gen_ai_orchestrator_technical_error: '{{ default "Technical error :( sorry!" .Values.adminWeb.environment.tock_gen_ai_orchestrator_technical_error }}'
-    tock_gen_ai_orchestrator_vector_store_provider: '{{ default "OpenSearch" .Values.adminWeb.environment.tock_gen_ai_orchestrator_vector_store_provider }}'
+    tock_gen_ai_orchestrator_vector_store_provider: '{{ include "provider.vectorstore.checked" (dict "ctx" . "value" .Values.adminWeb.environment.tock_gen_ai_orchestrator_vector_store_provider "key" "adminWeb.environment.tock_gen_ai_orchestrator_vector_store_provider") }}'
 {{- if .Values.adminWeb.environment.tock_database_mongodb_secret_manager_provider }}
     tock_database_mongodb_secret_manager_provider: '{{ .Values.adminWeb.environment.tock_database_mongodb_secret_manager_provider }}'
 {{- end }}
